@@ -36,15 +36,19 @@ section>div[style*="height:440px"]{height:320px !important}
 <a href="#get" style="padding:14px 28px;border-radius:999px;background:#1d1d1f;color:#fff;font-weight:600">Buy now</a>
 <a href="#features" style="color:#0066cc;font-weight:600">Learn more &gt;</a>
 </div>
-<div style="margin-top:56px;height:440px;border-radius:28px;background:#f5f5f7;display:flex;align-items:center;justify-content:center">
-<div style="width:300px;padding:28px;border-radius:24px;background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.08);text-align:left">
+<div style="margin-top:56px;height:440px;border-radius:28px;background:#f5f5f7;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+<div id="heroCard" style="width:300px;padding:28px;border-radius:24px;background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.08);text-align:left">
 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
 <p style="margin:14px 0 20px;font-size:22px;font-weight:600;letter-spacing:-.02em">myxyDNS</p>
 <p style="margin:0 0 10px;display:flex;justify-content:space-between;color:#6e6e73">Ads &amp; trackers<strong style="color:#1d1d1f">Blocked</strong></p>
 <p style="margin:0 0 10px;display:flex;justify-content:space-between;color:#6e6e73">Encrypted DNS<strong style="color:#1d1d1f">On</strong></p>
 <p style="margin:0;display:flex;justify-content:space-between;color:#6e6e73">Blocklist<strong style="color:#1d1d1f">Updated daily</strong></p>
 </div>
+<img src="images/hero.webp" alt="The myxyDNS device" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply" onload="document.getElementById('heroCard').style.display='none'" onerror="this.remove()">
 </div>
+</section>
+<section style="max-width:1120px;margin:0 auto;padding:0 24px 40px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px"><div style="position:relative;overflow:hidden;min-height:420px;border-radius:28px;background:#f5f5f7;text-align:center;padding:48px 32px 0"><h3 style="margin:0 0 8px;font-size:32px;font-weight:600;letter-spacing:-.02em">Choose who answers your lookups</h3><p style="margin:0;color:#6e6e73;font-size:19px">Two encrypted upstream slots with live health checks and automatic fallback.</p><img src="images/detail1.webp" alt="The myxyDNS Upstream page showing two DNS-over-HTTPS slots with health checks" width="1600" height="800" loading="lazy" style="display:block;margin:32px auto 0;width:100%;max-width:560px;height:auto;border-radius:12px 12px 0 0;box-shadow:0 8px 30px rgba(0,0,0,.12)" onerror="this.remove()"></div><div style="position:relative;overflow:hidden;min-height:420px;border-radius:28px;background:#f5f5f7;text-align:center;padding:48px 32px 0"><h3 style="margin:0 0 8px;font-size:32px;font-weight:600;letter-spacing:-.02em">See what it is doing</h3><p style="margin:0;color:#6e6e73;font-size:19px">Open myxydns.local for live CPU, memory and flash usage.</p><img src="images/detail2.webp" alt="The myxyDNS System Monitor page in dark mode with live CPU and memory charts" width="1600" height="800" loading="lazy" style="display:block;margin:32px auto 0;width:100%;max-width:560px;height:auto;border-radius:12px 12px 0 0;box-shadow:0 8px 30px rgba(0,0,0,.12)" onerror="this.remove()"></div></div>
 </section>
 <section id="features" style="max-width:1120px;margin:0 auto;padding:96px 24px 80px">
 <h2 style="margin:0 0 40px;text-align:center;font-size:44px;font-weight:600;letter-spacing:-.03em">What it does</h2>
