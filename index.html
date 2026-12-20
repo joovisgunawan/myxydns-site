@@ -5,69 +5,194 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>myxyDNS: block ads and trackers on every device</title>
 <meta name="description" content="myxyDNS is a small, always-on DNS filter. Plug it in, point your router at it, and your whole network is protected.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" rel="stylesheet">
 <style>
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff}
-a{color:inherit;text-decoration:none}
-a:hover{opacity:.8}
+:root{
+  --mask:#0f0f0f;        /* solder mask black */
+  --silk:#f2f2ef;        /* silkscreen white */
+  --steel:#b9bbb6;       /* module metal, secondary text on dark */
+  --paper:#e9ecea;       /* cool light ground */
+  --paper-2:#f5f6f5;
+  --ink:#151515;
+  --ink-2:#4a4f4c;
+  --rule:#c6cac7;
+  --led:#e8412a;         /* the LED on the board */
+  --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mask);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-stretch:100%;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--led);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* header */
+.site-header{background:var(--mask);color:var(--silk)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-stretch:122%;font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--led)}
+.site-nav{display:flex;gap:32px;font-size:15px;color:var(--steel)}
+.site-nav a{text-decoration:none}
+.site-nav a:hover{color:var(--silk)}
+.btn{display:inline-block;padding:13px 26px;border-radius:4px;background:var(--silk);color:var(--ink);font-weight:600;text-decoration:none;font-size:16px;transition:background .15s}
+.btn:hover{background:#fff}
+.btn-sm{padding:8px 18px;font-size:14px}
+.link{color:var(--silk);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
+
+/* hero */
+.hero{background:var(--mask);color:var(--silk);padding:56px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero h1{margin:0 0 24px;font-stretch:125%;font-weight:800;font-size:clamp(40px,6.2vw,84px);line-height:1;letter-spacing:-.035em}
+.hero p{margin:0 0 36px;max-width:30em;font-size:20px;color:var(--steel)}
+.actions{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.board{position:relative;justify-self:center;width:min(100%,320px)}
+.board img{width:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.board .led{position:absolute;left:35.4%;top:56.6%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(232,65,42,.55) 0%,rgba(232,65,42,.18) 35%,rgba(232,65,42,0) 70%);
+  animation:blink 2.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.board .led{animation:none;opacity:.7}html{scroll-behavior:auto}}
+
+/* showcase */
+.showcase{background:var(--paper);padding:112px 0 40px}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:center;margin-bottom:104px}
+.row.flip{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.row.flip .copy{order:2}
+.copy h2{margin:0 0 16px;font-stretch:118%;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.08;letter-spacing:-.025em}
+.copy p{margin:0;max-width:26em;font-size:19px;color:var(--ink-2)}
+.shot{margin:0}
+.shot img{width:100%;border:1px solid var(--rule);border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px -18px rgba(0,0,0,.3)}
+
+/* features */
+.features{background:var(--paper-2);padding:104px 0}
+.features .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px}
+.features h2,.setup h2,.order h2{margin:0;font-stretch:122%;font-weight:800;font-size:clamp(32px,4.2vw,52px);line-height:1.02;letter-spacing:-.03em}
+.features h2{position:sticky;top:32px;align-self:start}
+.spec{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.spec li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.spec h3{margin:0;font-stretch:112%;font-weight:700;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.spec p{margin:0;color:var(--ink-2);max-width:32em}
+
+/* setup */
+.setup{background:var(--paper);padding:104px 0}
+.setup h2{margin-bottom:56px}
+.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;counter-reset:s}
+.steps li{border-top:3px solid var(--ink);padding-top:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:block;margin-bottom:28px;font-stretch:125%;font-weight:800;font-size:56px;line-height:1;letter-spacing:-.04em}
+.steps h3{margin:0 0 8px;font-stretch:112%;font-weight:700;font-size:21px}
+.steps p{margin:0;color:var(--ink-2);max-width:20em}
+
+/* order */
+.order{background:var(--mask);color:var(--silk);padding:120px 0 96px}
+.order h2{margin-bottom:28px;font-size:clamp(36px,5.4vw,72px)}
+.order .terms{margin:0 0 36px;font-size:20px;color:var(--steel)}
+.order .terms span{display:block}
+.foot{margin-top:112px;padding-top:24px;border-top:1px solid #2c2d2c;font-size:14px;color:var(--steel)}
+
+@media (max-width:900px){
+  .hero .wrap,.row,.row.flip,.features .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero{padding:32px 0 72px}
+  .board{order:-1;width:min(70%,240px)}
+  .row.flip .copy{order:0}
+  .row{margin-bottom:72px}
+  .features h2{position:static}
+  .steps{grid-template-columns:minmax(0,1fr);gap:32px}
+  .steps li::before{margin-bottom:16px;font-size:44px}
+}
 @media (max-width:640px){
-nav{display:none !important}
-h1{font-size:40px !important}
-h2{font-size:32px !important}
-section>div[style*="height:440px"]{height:320px !important}
+  .site-nav{display:none}
+  .wrap{padding:0 20px}
+  .spec li{grid-template-columns:minmax(0,1fr);gap:8px}
+  .showcase,.features,.setup{padding-top:72px;padding-bottom:72px}
+  .order{padding:88px 0 64px}
 }
 </style>
 </head>
 <body>
-<div style="background:#fff;color:#1d1d1f;font-family:Inter,system-ui,sans-serif;line-height:1.5">
-<header style="border-bottom:1px solid #e8e8ed">
-<div style="max-width:1120px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px">
-<strong style="font-size:20px;letter-spacing:-.02em">myxyDNS</strong>
-<nav style="display:flex;gap:28px;font-size:14px;color:#6e6e73"><a href="#features">Features</a><a href="#steps">Setup</a><a href="#get">Order</a></nav>
-<a href="#get" style="padding:8px 18px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:14px;font-weight:600">Buy</a>
-</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>myxyDNS</a>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Features</a><a href="#steps">Setup</a><a href="#get">Order</a></nav>
+    <a class="btn btn-sm" href="#get">Buy</a>
+  </div>
 </header>
-<section style="max-width:1120px;margin:0 auto;padding:96px 24px 80px;text-align:center">
-<p style="margin:0 0 16px;font-size:19px;font-weight:600;color:#6e6e73">myxyDNS</p>
-<h1 style="margin:0 auto 20px;max-width:820px;font-size:64px;font-weight:600;line-height:1.05;letter-spacing:-.03em">Block ads and trackers on every device.</h1>
-<p style="margin:0 auto 28px;max-width:600px;font-size:21px;color:#6e6e73">A small, always-on DNS filter. Plug it in, point your router at it, and your whole network is protected.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;align-items:center">
-<a href="#get" style="padding:14px 28px;border-radius:999px;background:#1d1d1f;color:#fff;font-weight:600">Buy now</a>
-<a href="#features" style="color:#0066cc;font-weight:600">Learn more &gt;</a>
-</div>
-<div style="margin-top:56px;height:440px;border-radius:28px;background:#f5f5f7;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
-<div id="heroCard" style="width:300px;padding:28px;border-radius:24px;background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.08);text-align:left">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-<p style="margin:14px 0 20px;font-size:22px;font-weight:600;letter-spacing:-.02em">myxyDNS</p>
-<p style="margin:0 0 10px;display:flex;justify-content:space-between;color:#6e6e73">Ads &amp; trackers<strong style="color:#1d1d1f">Blocked</strong></p>
-<p style="margin:0 0 10px;display:flex;justify-content:space-between;color:#6e6e73">Encrypted DNS<strong style="color:#1d1d1f">On</strong></p>
-<p style="margin:0;display:flex;justify-content:space-between;color:#6e6e73">Blocklist<strong style="color:#1d1d1f">Updated daily</strong></p>
-</div>
-<img src="images/hero.webp" alt="The myxyDNS device" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply" onload="document.getElementById('heroCard').style.display='none'" onerror="this.remove()">
-</div>
-</section>
-<section style="max-width:1120px;margin:0 auto;padding:0 24px 40px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px"><div style="position:relative;overflow:hidden;min-height:420px;border-radius:28px;background:#f5f5f7;text-align:center;padding:48px 32px 0"><h3 style="margin:0 0 8px;font-size:32px;font-weight:600;letter-spacing:-.02em">Choose who answers your lookups</h3><p style="margin:0;color:#6e6e73;font-size:19px">Two encrypted upstream slots with live health checks and automatic fallback.</p><img src="images/detail1.webp" alt="The myxyDNS Upstream page showing two DNS-over-HTTPS slots with health checks" width="1600" height="800" loading="lazy" style="display:block;margin:32px auto 0;width:100%;max-width:560px;height:auto;border-radius:12px 12px 0 0;box-shadow:0 8px 30px rgba(0,0,0,.12)" onerror="this.remove()"></div><div style="position:relative;overflow:hidden;min-height:420px;border-radius:28px;background:#f5f5f7;text-align:center;padding:48px 32px 0"><h3 style="margin:0 0 8px;font-size:32px;font-weight:600;letter-spacing:-.02em">See what it is doing</h3><p style="margin:0;color:#6e6e73;font-size:19px">Open myxydns.local for live CPU, memory and flash usage.</p><img src="images/detail2.webp" alt="The myxyDNS System Monitor page in dark mode with live CPU and memory charts" width="1600" height="800" loading="lazy" style="display:block;margin:32px auto 0;width:100%;max-width:560px;height:auto;border-radius:12px 12px 0 0;box-shadow:0 8px 30px rgba(0,0,0,.12)" onerror="this.remove()"></div></div>
-</section>
-<section id="features" style="max-width:1120px;margin:0 auto;padding:96px 24px 80px">
-<h2 style="margin:0 0 40px;text-align:center;font-size:44px;font-weight:600;letter-spacing:-.03em">What it does</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px"><div style="padding:28px;border-radius:20px;background:#f5f5f7"><h3 style="margin:0 0 8px;font-size:21px;font-weight:600">600,000+ blocked domains</h3><p style="margin:0;color:#6e6e73">Ads, trackers, malware and phishing sites from respected community lists, rebuilt every day.</p></div><div style="padding:28px;border-radius:20px;background:#f5f5f7"><h3 style="margin:0 0 8px;font-size:21px;font-weight:600">Encrypted upstream</h3><p style="margin:0;color:#6e6e73">Send your lookups to the resolver you trust, over an encrypted connection.</p></div><div style="padding:28px;border-radius:20px;background:#f5f5f7"><h3 style="margin:0 0 8px;font-size:21px;font-weight:600">Built-in cache</h3><p style="margin:0;color:#6e6e73">Repeat lookups are answered on the device, so pages start loading sooner.</p></div><div style="padding:28px;border-radius:20px;background:#f5f5f7"><h3 style="margin:0 0 8px;font-size:21px;font-weight:600">Web dashboard</h3><p style="margin:0;color:#6e6e73">Watch queries and blocked sites live. Separate admin and viewer accounts.</p></div><div style="padding:28px;border-radius:20px;background:#f5f5f7"><h3 style="margin:0 0 8px;font-size:21px;font-weight:600">Keeps itself updated</h3><p style="margin:0;color:#6e6e73">Firmware and blocklist can check for updates every 24 hours, with rollback protection.</p></div><div style="padding:28px;border-radius:20px;background:#f5f5f7"><h3 style="margin:0 0 8px;font-size:21px;font-weight:600">Stays on your network</h3><p style="margin:0;color:#6e6e73">It runs at home. No cloud account to create and no app to install.</p></div></div>
-</section>
-<section id="steps" style="background:#f5f5f7">
-<div style="max-width:1120px;margin:0 auto;padding:80px 24px">
-<h2 style="margin:0 0 40px;text-align:center;font-size:44px;font-weight:600;letter-spacing:-.03em">Set up in three steps</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px"><div><p style="margin:0 0 8px;font-size:40px;font-weight:600;letter-spacing:-.02em">1</p><h3 style="margin:0 0 6px;font-size:21px;font-weight:600">Plug it in</h3><p style="margin:0;color:#6e6e73">Power it from any USB adapter and join its setup Wi-Fi.</p></div><div><p style="margin:0 0 8px;font-size:40px;font-weight:600;letter-spacing:-.02em">2</p><h3 style="margin:0 0 6px;font-size:21px;font-weight:600">Point your router at it</h3><p style="margin:0;color:#6e6e73">Set myxyDNS as the DNS server for your network.</p></div><div><p style="margin:0 0 8px;font-size:40px;font-weight:600;letter-spacing:-.02em">3</p><h3 style="margin:0 0 6px;font-size:21px;font-weight:600">Browse as usual</h3><p style="margin:0;color:#6e6e73">Open myxydns.local to see what it blocks.</p></div></div>
-</div>
-</section>
-<section id="get" style="background:#000;color:#fff;text-align:center">
-<div style="max-width:1120px;margin:0 auto;padding:88px 24px">
-<h2 style="margin:0 0 12px;font-size:44px;font-weight:600;letter-spacing:-.03em">Get your myxyDNS</h2>
-<p style="margin:0 0 28px;font-size:21px;color:#a1a1a6">[YOUR PRICE] · [SHIPPING AND AVAILABILITY]</p>
-<a href="#get" style="display:inline-block;padding:14px 32px;border-radius:999px;background:#fff;color:#1d1d1f;font-weight:600">Order now</a>
-</div>
-</section>
-<footer style="background:#f5f5f7;color:#6e6e73;font-size:13px"><div style="max-width:1120px;margin:0 auto;padding:32px 24px">© myxyDNS · [YOUR CONTACT] · Block lists by haGeZi, OISD and StevenBlack.</div></footer>
-</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Block ads and trackers on every device.</h1>
+        <p>A small, always-on DNS filter. Plug it in, point your router at it, and your whole network is protected.</p>
+        <div class="actions">
+          <a class="btn" href="#get">Buy now</a>
+          <a class="link" href="#features">Learn more</a>
+        </div>
+      </div>
+      <div class="board">
+        <img src="images/hero.webp" width="320" height="599" alt="The myxyDNS board, an ESP32 module with its status LED lit red">
+        <span class="led" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase" aria-label="Screens from the myxyDNS dashboard">
+    <div class="wrap">
+      <div class="row">
+        <div class="copy">
+          <h2>Choose who answers your lookups</h2>
+          <p>Two encrypted upstream slots with live health checks and automatic fallback.</p>
+        </div>
+        <figure class="shot"><img src="images/detail1.webp" width="1600" height="800" loading="lazy" alt="The myxyDNS Upstream page showing two DNS-over-HTTPS slots with health checks"></figure>
+      </div>
+      <div class="row flip">
+        <div class="copy">
+          <h2>See what it is doing</h2>
+          <p>Open myxydns.local for live CPU, memory and flash usage.</p>
+        </div>
+        <figure class="shot"><img src="images/detail2.webp" width="1600" height="800" loading="lazy" alt="The myxyDNS System Monitor page in dark mode with live CPU and memory charts"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <ul class="spec">
+        <li><h3>600,000+ blocked domains</h3><p>Ads, trackers, malware and phishing sites from respected community lists, rebuilt every day.</p></li>
+        <li><h3>Encrypted upstream</h3><p>Send your lookups to the resolver you trust, over an encrypted connection.</p></li>
+        <li><h3>Built-in cache</h3><p>Repeat lookups are answered on the device, so pages start loading sooner.</p></li>
+        <li><h3>Web dashboard</h3><p>Watch queries and blocked sites live. Separate admin and viewer accounts.</p></li>
+        <li><h3>Keeps itself updated</h3><p>Firmware and blocklist can check for updates every 24 hours, with rollback protection.</p></li>
+        <li><h3>Stays on your network</h3><p>It runs at home. No cloud account to create and no app to install.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="steps" class="setup">
+    <div class="wrap">
+      <h2>Set up in three steps</h2>
+      <ol class="steps">
+        <li><h3>Plug it in</h3><p>Power it from any USB adapter and join its setup Wi-Fi.</p></li>
+        <li><h3>Point your router at it</h3><p>Set myxyDNS as the DNS server for your network.</p></li>
+        <li><h3>Browse as usual</h3><p>Open myxydns.local to see what it blocks.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="get" class="order">
+    <div class="wrap">
+      <h2>Get your myxyDNS</h2>
+      <p class="terms"><span>[YOUR PRICE]</span><span>[SHIPPING AND AVAILABILITY]</span></p>
+      <a class="btn" href="#get">Order now</a>
+      <div class="foot">© myxyDNS &nbsp;/&nbsp; [YOUR CONTACT] &nbsp;/&nbsp; Block lists by haGeZi, OISD and StevenBlack.</div>
+    </div>
+  </section>
+</main>
+
 </body>
 </html>
