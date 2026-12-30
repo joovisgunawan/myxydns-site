@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>myxyDNS: block ads and trackers on every device</title>
-<meta name="description" content="myxyDNS is a small, always-on DNS filter. Plug it in, point your router at it, and your whole network is protected.">
+<title>myxyDNS: block ads, encrypt DNS, ask AI</title>
+<meta name="description" content="myxyDNS is a small, always-on DNS filter. It blocks ads and trackers, sends your lookups on over encrypted DNS, and comes with an AI assistant that explains your network.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -45,7 +45,8 @@ img{display:block;max-width:100%;height:auto}
 
 /* hero */
 .hero{background:var(--gray-1);color:var(--ink);text-align:center;padding:88px 24px 0;overflow:hidden}
-.hero h1{margin:0 auto 18px;max-width:13em;font-weight:600;font-size:clamp(38px,6.2vw,72px);line-height:1.05;letter-spacing:-.03em}
+.nw{white-space:nowrap}
+.hero h1{margin:0 auto 18px;max-width:18em;text-wrap:balance;font-weight:600;font-size:clamp(38px,6.2vw,72px);line-height:1.05;letter-spacing:-.03em}
 .hero p{margin:0 auto 28px;max-width:34em;font-size:clamp(17px,2vw,21px);color:var(--text-2)}
 .board{position:relative;width:min(70%,300px);margin:64px auto 0}
 .board img{width:100%}
@@ -163,8 +164,8 @@ img{display:block;max-width:100%;height:auto}
 
 <main id="top">
   <section class="hero on-dark">
-    <h1>Block ads and trackers on every device.</h1>
-    <p>A small, always-on DNS filter. Plug it in, point your router at it, and your whole network is protected.</p>
+    <h1><span class="nw">Block ads.</span> <span class="nw">Encrypt DNS.</span> <span class="nw">Ask AI.</span></h1>
+    <p>A small, always-on DNS filter. It blocks ads and trackers, sends your lookups on over encrypted DNS, and comes with an AI assistant that explains your network. Plug it in and point your router at it.</p>
     <div class="links">
       <a class="more" href="#features">Learn more</a>
       <a class="more" href="#get">Order now</a>
