@@ -35,7 +35,6 @@ img{display:block;max-width:100%;height:auto}
 .brand{font-weight:600;font-size:20px;letter-spacing:-.02em}
 .nav ul{display:flex;gap:32px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--text-2)}
 .nav ul a:hover{color:var(--ink)}
-.nav .buy{margin-left:auto;font-size:14px;font-weight:500}
 
 /* text link with chevron */
 .more{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:17px;color:var(--accent)}
@@ -103,6 +102,36 @@ img{display:block;max-width:100%;height:auto}
 .footer a:hover{color:var(--ink);text-decoration:underline}
 .footer .legal{padding:20px 0 32px;border-top:1px solid var(--gray-2);font-size:13px}
 
+
+
+/* floating order button: always visible, even before any scrolling */
+.order-float{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:inline-flex;align-items:center;padding:14px 34px;border-radius:999px;background:var(--accent);color:var(--white);font-weight:500;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.6) inset;transition:background .15s,transform .15s}
+.order-float:hover{background:var(--accent-dark)}
+.order-float:active{transform:translateX(-50%) scale(.97)}
+.footer .legal{padding-bottom:96px}
+@media (max-width:600px){.order-float{width:calc(100% - 32px);justify-content:center}}
+
+/* full setup guide (inside #steps) */
+.guide{max-width:760px;margin:80px auto 0}
+.guide>h3{margin:0 0 8px;text-align:center;font-weight:600;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em}
+.guide>p.lead{margin:0 auto 32px;text-align:center;max-width:34em;color:var(--text-2)}
+.guide details{border-top:1px solid #cfcfcf}
+.guide details:last-of-type{border-bottom:1px solid #cfcfcf}
+.guide summary{display:flex;align-items:center;gap:14px;padding:20px 4px;cursor:pointer;list-style:none;font-weight:600;font-size:19px;letter-spacing:-.01em}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.guide details[open] summary::after{transform:rotate(-135deg)}
+.guide summary .n{flex:0 0 auto;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--white);font-size:14px;font-weight:600}
+.guide .body{padding:0 4px 26px 48px;color:#3c3c3e;font-size:16px}
+.guide .body p{margin:0 0 12px}
+.guide .body ol,.guide .body ul{margin:0 0 12px;padding-left:22px}
+.guide .body li{margin:0 0 6px}
+.guide code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--white);border:1px solid #d8d8d8;border-radius:4px;padding:1px 5px}
+.guide pre{margin:0 0 14px;padding:14px 16px;overflow:auto;background:var(--white);border:1px solid #d8d8d8;border-radius:8px;font-size:14px;line-height:1.55}
+.guide pre code{background:none;border:0;padding:0}
+.guide .note{padding:12px 14px;background:var(--white);border-left:3px solid #8a8a8e;border-radius:0 6px 6px 0;font-size:15px}
+@media (max-width:600px){.guide .body{padding-left:4px}}
+
 @media (max-width:900px){
   .tiles{grid-template-columns:minmax(0,1fr)}
   .tile{min-height:560px}
@@ -127,9 +156,8 @@ img{display:block;max-width:100%;height:auto}
     <ul>
       <li><a href="#features">Features</a></li>
       <li><a href="#steps">Setup</a></li>
-      <li><a href="#get">Order</a></li>
+      <li><a href="#get">Order now</a></li>
     </ul>
-    <a class="buy" href="#get">Buy now</a>
   </div>
 </header>
 
@@ -139,7 +167,7 @@ img{display:block;max-width:100%;height:auto}
     <p>A small, always-on DNS filter. Plug it in, point your router at it, and your whole network is protected.</p>
     <div class="links">
       <a class="more" href="#features">Learn more</a>
-      <a class="more" href="#get">Buy now</a>
+      <a class="more" href="#get">Order now</a>
     </div>
     <div class="board">
       <img src="images/hero.webp" width="320" height="599" alt="The myxyDNS board, an ESP32 module with its status LED lit red">
@@ -184,6 +212,119 @@ img{display:block;max-width:100%;height:auto}
         <li><h3>Point your router at it</h3><p>Set myxyDNS as the DNS server for your network.</p></li>
         <li><h3>Browse as usual</h3><p>Open myxydns.local to see what it blocks.</p></li>
       </ol>
+
+      <div class="guide" id="guide">
+        <h3>Full setup guide</h3>
+        <p class="lead">From plugging it in to your whole network being protected. In this guide <code>DEVICE_IP</code> is the address you reserve for your myxyDNS board, for example <code>192.168.0.53</code>.</p>
+
+        <details open>
+          <summary><span class="n">1</span>Plug it in and join your Wi-Fi</summary>
+          <div class="body">
+            <p>A board with no saved Wi-Fi opens its own setup network.</p>
+            <ol>
+              <li>Power the board from a USB adapter.</li>
+              <li>On your phone or computer, join the setup Wi-Fi: [SETUP WI-FI NAME AND PASSWORD].</li>
+              <li>Open <code>http://192.168.4.1</code> and go to Wi-Fi.</li>
+              <li>Click Scan, pick your home network, enter its password, and keep IP mode on Automatic (DHCP).</li>
+              <li>Save. The board joins your network and gets an address from your router.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="n">2</span>Reserve its address in your router</summary>
+          <div class="body">
+            <p>Your router can give the board a different address after a restart. Every device will use the board for DNS, so if its address changes they all lose the internet. A reservation, also called a static lease, makes the router always give the same address to the board.</p>
+            <ol>
+              <li>Open <code>http://myxydns.local</code> and go to Wi-Fi. Note the MAC address and IP address under Current settings. Use this MAC, not a label on the board.</li>
+              <li>Open your router's admin page. It is usually <code>http://192.168.0.1</code> or <code>http://192.168.1.1</code>, and it is printed on the router's sticker.</li>
+              <li>Find the DHCP settings. The option is called Address Reservation, DHCP Reservation, Static Lease or Bind IP to MAC, depending on the brand.</li>
+              <li>Add an entry with the board's MAC address and the IP address it has now, with a name such as <code>myxydns</code>.</li>
+              <li>Save, then unplug the board for a few seconds and plug it back in.</li>
+              <li>On the Wi-Fi page, check that the IP address is still the one you reserved. Write it down: this is your <code>DEVICE_IP</code>.</li>
+            </ol>
+            <p class="note">You can also set a fixed address on the board itself: on the Wi-Fi page, change IP mode to Static and fill in the address, subnet mask, gateway and DNS. Pick an address outside your router's automatic range. A router reservation is easier to undo.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="n">3</span>Sign in and change the password</summary>
+          <div class="body">
+            <ol>
+              <li>Open <code>http://myxydns.local</code>. If the name does not open, use <code>http://DEVICE_IP</code>.</li>
+              <li>Sign in as <code>admin</code> with the password <code>admin</code>. The first sign-in only lets you change the password.</li>
+              <li>Choose a new password of at least 8 characters.</li>
+            </ol>
+            <p>After 5 wrong passwords, sign-in locks for 5 minutes. A session ends after 30 minutes without use.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="n">4</span>Check the clock</summary>
+          <div class="body">
+            <p>Open Time. Set your time zone and check that Last sync shows a recent time. Encrypted upstream servers (DoT and DoH) can only check their certificates when the clock is right, so a wrong clock makes them fail.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="n">5</span>Choose your upstream servers</summary>
+          <div class="body">
+            <p>The board asks an upstream server for every name it does not block. Open Upstream.</p>
+            <ol>
+              <li>Under Address libraries, save the servers you may want: up to 6 UDP addresses, 6 DoT hosts and 6 DoH URLs.</li>
+              <li>Under Upstream DNS, set up to 2 slots. Each slot picks a protocol and one saved address.</li>
+              <li>Leave Health check on, so the board skips a slot while it is down.</li>
+              <li>Choose a routing mode: Failover uses the first slot and keeps the second as backup. Load balance alternates between them.</li>
+              <li>Leave Bootstrap DNS at the defaults (<code>1.1.1.1</code> and <code>8.8.8.8</code>). Never set it to the board itself, or to a router that forwards to the board.</li>
+              <li>Click Save configuration, then click Test on each slot.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="n">6</span>Test with one computer first</summary>
+          <div class="body">
+            <p>Do not change the router yet. Check that the board answers and blocks, using one computer:</p>
+<pre><code>nslookup example.com DEVICE_IP
+nslookup doubleclick.net DEVICE_IP</code></pre>
+            <p>The first name should return a real address. The second is an ad domain and should not. Open Dashboard: the total and Blocked counts go up, and your computer appears under Top clients.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="n">7</span>Point your whole network at it</summary>
+          <div class="body">
+            <ol>
+              <li>Open your router's admin page and find the LAN or DHCP settings. Look for DNS Server, Primary DNS or DHCP DNS.</li>
+              <li>Set the primary DNS to <code>DEVICE_IP</code>.</li>
+              <li>Leave the secondary DNS empty. Devices may ask a second server instead, and those queries skip the blocking.</li>
+              <li>Leave the router's own internet-side (WAN) DNS alone.</li>
+              <li>Save. Devices pick up the new DNS when they renew their lease. To force it, turn Wi-Fi off and on, or restart the device.</li>
+            </ol>
+            <p class="note">Write down the old DNS values first, so you can put them back. If your router does not let you change the DHCP DNS, set the DNS by hand in each device's network settings.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="n">8</span>Check that it works</summary>
+          <div class="body">
+            <p>Open Dashboard on <code>http://myxydns.local</code>. After a few minutes, Top clients lists your phones and computers, Queries per minute shows the traffic with blocked queries in red, and Top queries and Top blocked show the names asked and blocked most often.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="n">?</span>If something goes wrong</summary>
+          <div class="body">
+            <ul>
+              <li>Nothing opens after changing the router: put the router's old DNS back, then check step 2.</li>
+              <li><code>myxydns.local</code> does not open: use <code>http://DEVICE_IP</code>. Some networks and phones do not resolve <code>.local</code> names.</li>
+              <li>A site you need is blocked: add its domain to the allow list on DNS Filter.</li>
+              <li>Locked out of sign-in: wait 5 minutes and try again.</li>
+              <li>A slot fails its Test: check the clock on the Time page, then try another saved address.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -204,6 +345,8 @@ img{display:block;max-width:100%;height:auto}
     <div class="legal">© myxyDNS</div>
   </div>
 </footer>
+
+<a class="order-float" href="#get">Order now</a>
 
 </body>
 </html>
